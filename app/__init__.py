@@ -1,21 +1,13 @@
-"""PawTrack application factory.
-
-Push 1.3 (Person 1): trimmed version. Registers only the auth and users blueprints.
-Later pushes add their own lines where marked:
-  - Person 2: cache import + cache.init_app(app); shelters, animals blueprints
-  - Person 4: register_cli import + register_cli(app); medical blueprint
-  - Person 3: applications blueprint
-"""
+"""PawTrack application factory."""
 import os
 
 from flask import Flask, jsonify
 
+from . import cache
+from .cli import register_cli
 from .config import config_by_name
 from .errors import register_error_handlers
 from .extensions import db
-
-# Person 2 adds:  from . import cache
-# Person 4 adds:  from .cli import register_cli
 
 
 def create_app(config_name=None, overrides=None):
@@ -37,14 +29,13 @@ def create_app(config_name=None, overrides=None):
     from . import models  # noqa: F401  (register tables on metadata)
 
     db.init_app(app)
-    # Person 2 adds:  cache.init_app(app)
+    cache.init_app(app)
     register_error_handlers(app)
-    # Person 4 adds:  register_cli(app)
+    register_cli(app)
 
-    # Each person adds their blueprint name to this import and to the tuple below.
-    from .blueprints import auth, users
+    from .blueprints import animals, applications, auth, medical, shelters, users
 
-    for module in (auth, users):
+    for module in (auth, users, shelters, animals, medical, applications):
         app.register_blueprint(module.bp)
 
     @app.get("/api/v1/health")
