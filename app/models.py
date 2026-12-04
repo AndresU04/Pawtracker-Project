@@ -1,9 +1,4 @@
-<<<<<<< HEAD
 """Relational schema (defined in code; created by `flask --app run init-db`)."""
-=======
-"""Relational schema (defined in code; created by `flask --app run init-db`).
-"""
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
 from datetime import datetime, timezone
 
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -37,10 +32,7 @@ class Shelter(db.Model):
     phone = db.Column(db.String(30))
     email = db.Column(db.String(255))
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
-<<<<<<< HEAD
 
-=======
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
     animals = db.relationship("Animal", back_populates="shelter")
 
     def to_dict(self):
@@ -82,19 +74,12 @@ class User(db.Model):
             "shelter_id": self.shelter_id,
             "created_at": iso(self.created_at),
         }
-<<<<<<< HEAD
 
-=======
-        
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
 
 class Animal(db.Model):
     __tablename__ = "animals"
     __table_args__ = (
-<<<<<<< HEAD
         # Composite indexes chosen for the public catalog filters (see README / report).
-=======
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
         db.Index("ix_animals_species_status", "species", "status"),
         db.Index("ix_animals_shelter_status", "shelter_id", "status"),
         db.Index("ix_animals_status_created", "status", "created_at"),
@@ -116,16 +101,12 @@ class Animal(db.Model):
     updated_at = db.Column(db.DateTime, nullable=False, default=utcnow, onupdate=utcnow)
 
     shelter = db.relationship("Shelter", back_populates="animals")
-<<<<<<< HEAD
     medical_records = db.relationship(
         "MedicalRecord", back_populates="animal", cascade="all, delete-orphan"
     )
     applications = db.relationship(
         "AdoptionApplication", back_populates="animal", cascade="all, delete-orphan"
     )
-=======
-    applications = db.relationship("AdoptionApplication", back_populates="animal")
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
 
     def to_dict(self):
         return {
@@ -143,7 +124,6 @@ class Animal(db.Model):
         }
 
 
-<<<<<<< HEAD
 class MedicalRecord(db.Model):
     __tablename__ = "medical_records"
     __table_args__ = (db.Index("ix_medical_animal_date", "animal_id", "administered_on"),)
@@ -174,8 +154,6 @@ class MedicalRecord(db.Model):
         }
 
 
-=======
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
 class AdoptionApplication(db.Model):
     __tablename__ = "adoption_applications"
     __table_args__ = (

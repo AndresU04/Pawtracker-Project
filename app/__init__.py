@@ -2,21 +2,14 @@
 import os
 
 from flask import Flask, jsonify
-<<<<<<< HEAD
 
 from . import cache
 from .cli import register_cli
-=======
-from . import cache
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
 from .config import config_by_name
 from .errors import register_error_handlers
 from .extensions import db
 
-<<<<<<< HEAD
 
-=======
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
 def create_app(config_name=None, overrides=None):
     config_name = config_name or os.environ.get("APP_ENV", "development")
     if config_name not in config_by_name:
@@ -40,19 +33,9 @@ def create_app(config_name=None, overrides=None):
     register_error_handlers(app)
     register_cli(app)
 
-<<<<<<< HEAD
     from .blueprints import animals, applications, auth, medical, shelters, users
 
     for module in (auth, users, shelters, animals, medical, applications):
-=======
-    # Each person adds their blueprint name to this import and to the tuple below.
-    from .blueprints import auth, users, shelters, animals
-
-    for module in (auth, users, shelters, animals):
-    from .blueprints import auth, users, applications
-
-    for module in (auth, users, applications):
->>>>>>> 0f466a68e9cbe3ab34639f97986b3914522ef39d
         app.register_blueprint(module.bp)
 
     @app.get("/api/v1/health")
